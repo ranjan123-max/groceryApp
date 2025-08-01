@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery List App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007AFF">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>Grocery List</h1>
+            <div class="header-actions">
+                <button id="statsBtn" class="btn-icon">📊</button>
+                <button id="addBtn" class="btn-icon">+</button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search items..." class="search-input">
+        </div>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🛒</div>
+                <h2>Your grocery list is empty</h2>
+                <p>Tap the + button to add your first item</p>
+            </div>
+
+            <!-- Grocery List -->
+            <div id="groceryList" class="grocery-list" style="display: none;">
+                <!-- Categories will be populated here -->
+            </div>
+        </main>
+
+        <!-- Add Item Modal -->
+        <div id="addModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Item</h2>
+                    <button id="closeAddModal" class="btn-close">&times;</button>
+                </div>
+                <form id="addForm" class="form">
+                    <div class="form-group">
+                        <label for="itemName">Item Name</label>
+                        <input type="text" id="itemName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemQuantity">Quantity</label>
+                        <input type="number" id="itemQuantity" min="1" max="99" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory">
+                            <option value="fruits">🍎 Fruits</option>
+                            <option value="vegetables">🥬 Vegetables</option>
+                            <option value="dairy">🥛 Dairy</option>
+                            <option value="meat">🥩 Meat</option>
+                            <option value="pantry">🥫 Pantry</option>
+                            <option value="beverages">🥤 Beverages</option>
+                            <option value="snacks">🍿 Snacks</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemNotes">Notes (Optional)</label>
+                        <textarea id="itemNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelAdd" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Item Modal -->
+        <div id="editModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Item</h2>
+                    <button id="closeEditModal" class="btn-close">&times;</button>
+                </div>
+                <form id="editForm" class="form">
+                    <input type="hidden" id="editItemId">
+                    <div class="form-group">
+                        <label for="editItemName">Item Name</label>
+                        <input type="text" id="editItemName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemQuantity">Quantity</label>
+                        <input type="number" id="editItemQuantity" min="1" max="99">
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemCategory">Category</label>
+                        <select id="editItemCategory">
+                            <option value="fruits">🍎 Fruits</option>
+                            <option value="vegetables">🥬 Vegetables</option>
+                            <option value="dairy">🥛 Dairy</option>
+                            <option value="meat">🥩 Meat</option>
+                            <option value="pantry">🥫 Pantry</option>
+                            <option value="beverages">🥤 Beverages</option>
+                            <option value="snacks">🍿 Snacks</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemNotes">Notes (Optional)</label>
+                        <textarea id="editItemNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="editItemCompleted">
+                            Completed
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="deleteItem" class="btn-danger">Delete</button>
+                        <button type="button" id="cancelEdit" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Statistics Modal -->
+        <div id="statsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Statistics</h2>
+                    <button id="closeStatsModal" class="btn-close">&times;</button>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-section">
+                        <h3>Progress</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <p id="progressText">0/0 items completed</p>
+                        </div>
+                    </div>
+                    <div class="stats-section">
+                        <h3>Items by Category</h3>
+                        <div id="categoryStats" class="category-stats">
+                            <!-- Category stats will be populated here -->
+                        </div>
+                    </div>
+                    <div class="stats-section">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button id="markAllComplete" class="btn-success">Mark All Complete</button>
+                            <button id="markAllIncomplete" class="btn-warning">Mark All Incomplete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html> 
